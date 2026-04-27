@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khảo sát</title>
+
+<style>
+body{
+    font-family: sans-serif;
+    background: linear-gradient(120deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
+}
+
+/* container */
+.container{
+    width:90%;
+    max-width:400px;
+    background:rgba(255,255,255,0.2);
+    padding:20px;
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+}
+
+/* screen */
+.screen{display:none;}
+.screen.active{display:block;}
+
+/* input */
+input,textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:none;
+    box-sizing:border-box;
+}
+
+/* button */
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#ff4d88;
+    color:white;
+    font-weight:bold;
+}
+
+/* button group */
+.btn-group{
+    display:flex;
+    gap:10px;
+}
+.btn-group button{
+    flex:1;
+}
+
+/* question */
+.question{display:none;}
+.question.active{display:block;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div class="screen active" id="login">
+    <h2>Đăng nhập</h2>
+    <input id="user" placeholder="Tên">
+    <input id="pass" type="password" placeholder="Mật khẩu">
+    <button onclick="login()">Đăng nhập</button>
+</div>
+
+<!-- INFO -->
+<div class="screen" id="info">
+    <h2>Thông tin</h2>
+    <input id="name" placeholder="Họ tên">
+    <input id="birth" placeholder="Ngày sinh">
+    <button onclick="startSurvey()">Bắt đầu</button>
+</div>
+
+<!-- FORM -->
+<form id="myForm">
+
+<div class="screen" id="survey">
+
+<div class="question active">
+    <p>Câu 1</p>
+    <input id="q1">
+    <button onclick="next()">Tiếp</button>
+</div>
+
+<div class="question">
+    <p>Câu 2</p>
+    <input id="q2">
+    <div class="btn-group">
+        <button onclick="back()">Quay lại</button>
+        <button onclick="next()">Tiếp</button>
+    </div>
+</div>
+
+<div class="question">
+    <p>Câu cuối</p>
+    <textarea id="q3"></textarea>
+    <div class="btn-group">
+        <button onclick="back()">Quay lại</button>
+        <button onclick="finish()">Gửi</button>
+    </div>
+</div>
+
+</div> <!-- 🔥 đóng survey -->
+</form>
+
+<!-- DONE -->
+<div class="screen" id="done">
+    <h2>🎉 Gửi thành công</h2>
+    <button onclick="location.reload()">Làm lại</button>
+</div>
+
+</div>
+
+<script>
+let qs=document.querySelectorAll(".question");
+let current=0;
+
+function show(id){
+    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function login(){
+    if(user.value=="admin" && pass.value=="123"){
+        show("info");
+    }else alert("Sai!");
+}
+
+function startSurvey(){
+    if(name.value==""){alert("Nhập tên");return;}
+    show("survey");
+}
+
+function next(){
+    if(current<qs.length-1){
+        qs[current].classList.remove("active");
+        current++;
+        qs[current].classList.add("active");
+    }
+}
+
+function back(){
+    if(current>0){
+        qs[current].classList.remove("active");
+        current--;
+        qs[current].classList.add("active");
+    }
+}
+
+function finish(){
+    show("done");
+}
+</script>
+
+</body>
+</html>
